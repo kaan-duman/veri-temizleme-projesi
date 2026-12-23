@@ -22,7 +22,7 @@ def clip_outliers(X):
 def build_pipeline(num_cols, cat_cols):
     num_pipe = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
-        ("outlier", FunctionTransformer(clip_outliers)),
+        ("outlier", FunctionTransformer(clip_outliers, feature_names_out="one-to-one")),
         ("scaler", StandardScaler())
     ])
     cat_pipe = Pipeline([
