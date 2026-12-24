@@ -61,18 +61,18 @@ if __name__ == "__main__":
     with open("outputs/before_after_report.md", "w", encoding="utf-8") as f:
         f.write(report)
 
+   
     plt.figure(figsize=(6, 4))
     train_df["fare"].dropna().hist(bins=30, color="salmon", edgecolor="black")
     plt.title("Before Cleaning: Fare Distribution")
     plt.tight_layout()
     plt.savefig("outputs/plot1_before_fare.png")
-    plt.close()
 
     plt.figure(figsize=(6, 4))
     clean_df["num__fare"].hist(bins=30, color="skyblue", edgecolor="black")
     plt.title("After Cleaning: Scaled Fare Distribution")
     plt.tight_layout()
     plt.savefig("outputs/plot2_after_fare.png")
-    plt.close()
+    plt.show()
 
     print("Done! Outputs saved to outputs/ folder.")
